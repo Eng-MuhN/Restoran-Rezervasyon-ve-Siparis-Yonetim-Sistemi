@@ -1,0 +1,327 @@
+﻿@{
+    ViewBag.Title = "Yönetici Paneli";
+}
+
+<section class="py-5 admin-panel">
+    <!-- Üst Başlık -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+        <div>
+            <span class="badge bg-danger mb-2">YÖNETİCİ PANELİ</span>
+            <h2 class="fw-bold mb-0 text-white">Kebabçı Necip — Yönetim</h2>
+        </div>
+        <a href="/Home/Index" class="btn btn-outline-light btn-sm">
+            &larr; Siteye Dön
+        </a>
+    </div>
+
+    <!-- Bildirim Mesajları -->
+    @if (TempData["AdminMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["AdminMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+    @if (TempData["AdminError"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["AdminError"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+
+    <!-- Özet Kartları -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="admin-stat-card p-3">
+                <small class="text-muted d-block">Bekleyen Siparişler</small>
+                <h3 class="fw-bold text-warning mb-0 mt-1">3</h3>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="admin-stat-card p-3">
+                <small class="text-muted d-block">Bugünkü Rezervasyonlar</small>
+                <h3 class="fw-bold text-info mb-0 mt-1">5</h3>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="admin-stat-card p-3">
+                <small class="text-muted d-block">Aktif Ürünler</small>
+                <h3 class="fw-bold text-success mb-0 mt-1">24 / 26</h3>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="admin-stat-card p-3">
+                <small class="text-muted d-block">Kayıtlı Kullanıcılar</small>
+                <h3 class="fw-bold text-white mb-0 mt-1">18</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sekmeler (Tabs) -->
+    <div class="admin-card shadow-lg">
+        <ul class="nav nav-tabs admin-tabs px-3 pt-3" id="adminTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="orders-tab" data-bs-toggle="tab" data-bs-target="#orders-pane" type="button" role="tab">
+                    Siparişler
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="reservations-tab" data-bs-toggle="tab" data-bs-target="#reservations-pane" type="button" role="tab">
+                    Rezervasyonlar
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="products-tab" data-bs-toggle="tab" data-bs-target="#products-pane" type="button" role="tab">
+                    Ürün Stok / Durum
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="users-tab" data-bs-toggle="tab" data-bs-target="#users-pane" type="button" role="tab">
+                    Kullanıcılar
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content p-4" id="adminTabsContent">
+
+            <!-- 1. SİPARİŞLER -->
+            <div class="tab-pane fade show active" id="orders-pane" role="tabpanel">
+                <h5 class="fw-bold text-white mb-3">Gelen Siparişler</h5>
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Müşteri</th>
+                                <th>Ürünler</th>
+                                <th>Toplam</th>
+                                <th>Ödeme</th>
+                                <th>Durum</th>
+                                <th class="text-end">İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- TODO: Backend team replaces sample rows with foreach -->
+                            <tr>
+                                <td>#1024</td>
+                                <td>Ahmet Yılmaz<br /><small class="text-muted">0532 111 22 33</small></td>
+                                <td>2x Adana Kebap, 1x Ayran</td>
+                                <td class="fw-bold">865 ₺</td>
+                                <td>Kapıda Kart</td>
+                                <td><span class="badge bg-warning text-dark">Bekliyor</span></td>
+                                <td class="text-end">
+                                    <form action="/Admin/AcceptOrder" method="post" class="d-inline">
+                                        <input type="hidden" name="orderId" value="1024" />
+                                        <button type="submit" class="btn btn-success btn-sm">Onayla</button>
+                                    </form>
+                                    <form action="/Admin/RejectOrder" method="post" class="d-inline">
+                                        <input type="hidden" name="orderId" value="1024" />
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">Reddet</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#1023</td>
+                                <td>Zeynep Kaya<br /><small class="text-muted">0541 444 55 66</small></td>
+                                <td>1x Beyti, 1x Künefe</td>
+                                <td class="fw-bold">720 ₺</td>
+                                <td>Online Kart</td>
+                                <td><span class="badge bg-success">Onaylandı</span></td>
+                                <td class="text-end">
+                                    <span class="text-muted small">İşlem tamam</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2. REZERVASYONLAR -->
+            <div class="tab-pane fade" id="reservations-pane" role="tabpanel">
+                <h5 class="fw-bold text-white mb-3">Masa Rezervasyonları</h5>
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Ad Soyad</th>
+                                <th>Tarih & Saat</th>
+                                <th>Kişi</th>
+                                <th>Not</th>
+                                <th>Durum</th>
+                                <th class="text-end">İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- TODO: Backend team replaces sample rows with foreach -->
+                            <tr>
+                                <td>#301</td>
+                                <td>Mehmet Demir<br /><small class="text-muted">0533 777 88 99</small></td>
+                                <td>30.11.2026 — 19:00</td>
+                                <td>4 Kişi</td>
+                                <td><small class="text-muted">Pencere kenarı</small></td>
+                                <td><span class="badge bg-warning text-dark">Bekliyor</span></td>
+                                <td class="text-end">
+                                    <form action="/Admin/UpdateReservation" method="post" class="d-inline">
+                                        <input type="hidden" name="reservationId" value="301" />
+                                        <input type="hidden" name="status" value="Onaylandı" />
+                                        <button type="submit" class="btn btn-success btn-sm">Onayla</button>
+                                    </form>
+                                    <form action="/Admin/UpdateReservation" method="post" class="d-inline">
+                                        <input type="hidden" name="reservationId" value="301" />
+                                        <input type="hidden" name="status" value="İptal Edildi" />
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">İptal</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#300</td>
+                                <td>Elif Şahin<br /><small class="text-muted">0555 222 33 44</small></td>
+                                <td>30.11.2026 — 20:00</td>
+                                <td>2 Kişi</td>
+                                <td><small class="text-muted">—</small></td>
+                                <td><span class="badge bg-success">Onaylandı</span></td>
+                                <td class="text-end">
+                                    <form action="/Admin/UpdateReservation" method="post" class="d-inline">
+                                        <input type="hidden" name="reservationId" value="300" />
+                                        <input type="hidden" name="status" value="İptal Edildi" />
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">İptal</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3. ÜRÜN STOK / DURUM -->
+            <div class="tab-pane fade" id="products-pane" role="tabpanel">
+                <h5 class="fw-bold text-white mb-3">Ürün Mevcutluk Kontrolü</h5>
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Ürün Adı</th>
+                                <th>Kategori</th>
+                                <th>Fiyat</th>
+                                <th>Durum</th>
+                                <th class="text-end">Stok Değiştir</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- TODO: Backend team replaces sample rows with foreach -->
+                            <tr>
+                                <td class="fw-semibold">Adana Kebap</td>
+                                <td>Kebaplar</td>
+                                <td>400 ₺</td>
+                                <td><span class="badge bg-success">Mevcut</span></td>
+                                <td class="text-end">
+                                    <form action="/Admin/ToggleProduct" method="post" class="d-inline">
+                                        <input type="hidden" name="productId" value="1" />
+                                        <input type="hidden" name="isAvailable" value="false" />
+                                        <button type="submit" class="btn btn-outline-warning btn-sm">Tükendi Yap</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Künefe</td>
+                                <td>Tatlılar</td>
+                                <td>220 ₺</td>
+                                <td><span class="badge bg-danger">Tükendi</span></td>
+                                <td class="text-end">
+                                    <form action="/Admin/ToggleProduct" method="post" class="d-inline">
+                                        <input type="hidden" name="productId" value="2" />
+                                        <input type="hidden" name="isAvailable" value="true" />
+                                        <button type="submit" class="btn btn-outline-success btn-sm">Mevcut Yap</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 4. KULLANICILAR -->
+            <div class="tab-pane fade" id="users-pane" role="tabpanel">
+                <div class="row g-4">
+                    <!-- Yeni Kullanıcı Ekleme Formu -->
+                    <div class="col-12 col-lg-4">
+                        <div class="admin-form-box p-3 rounded-3">
+                            <h6 class="fw-bold text-white mb-3">Yeni Kullanıcı Ekle</h6>
+                            <form action="/Admin/AddUser" method="post">
+                                <div class="mb-2">
+                                    <label for="userFullName" class="form-label small">Ad Soyad</label>
+                                    <input type="text" class="form-control form-control-sm" id="userFullName" name="fullName" placeholder="Örn: Ali Veli" required />
+                                </div>
+                                <div class="mb-2">
+                                    <label for="userEmail" class="form-label small">E-posta</label>
+                                    <input type="email" class="form-control form-control-sm" id="userEmail" name="email" placeholder="ali@mail.com" required />
+                                </div>
+                                <div class="mb-2">
+                                    <label for="userRole" class="form-label small">Rol</label>
+                                    <select class="form-select form-select-sm" id="userRole" name="role">
+                                        <option value="Müşteri">Müşteri</option>
+                                        <option value="Yönetici">Yönetici</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="userPassword" class="form-label small">Şifre</label>
+                                    <input type="password" class="form-control form-control-sm" id="userPassword" name="password" placeholder="Şifre" required />
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-danger btn-sm fw-semibold">
+                                        + Kullanıcı Ekle
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Kayıtlı Kullanıcılar Tablosu -->
+                    <div class="col-12 col-lg-8">
+                        <h6 class="fw-bold text-white mb-3">Sistemdeki Kullanıcılar</h6>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Ad Soyad</th>
+                                        <th>E-posta</th>
+                                        <th>Rol</th>
+                                        <th class="text-end">İşlem</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- TODO: Backend team replaces sample rows with foreach -->
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Necip Usta</td>
+                                        <td>admin@kebabcinecip.com</td>
+                                        <td><span class="badge bg-danger">Yönetici</span></td>
+                                        <td class="text-end">
+                                            <span class="text-muted small">Ana Admin</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Ahmet Yılmaz</td>
+                                        <td>ahmet@mail.com</td>
+                                        <td><span class="badge bg-secondary">Müşteri</span></td>
+                                        <td class="text-end">
+                                            <form action="/Admin/DeleteUser" method="post" class="d-inline">
+                                                <input type="hidden" name="userId" value="2" />
+                                                <button type="submit" class="btn btn-outline-danger btn-sm">Sil</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

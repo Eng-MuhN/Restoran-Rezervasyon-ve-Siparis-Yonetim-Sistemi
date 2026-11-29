@@ -893,5 +893,45 @@ body {
         margin-left: 63px;
     }
 }
+/* ===== Admin Panel ===== */
+.admin-stat-card {
+    background-color: #262626;
+    border: 1px solid #3a3a3a;
+    border-radius: 14px;
+}
+
+.admin-card {
+    background-color: #262626;
+    border: 1px solid #3a3a3a;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.admin-tabs {
+    border-bottom: 1px solid #3a3a3a;
+}
+
+    .admin-tabs .nav-link {
+        color: #c5c5c5;
+        border: none;
+        border-bottom: 3px solid transparent;
+        font-weight: 600;
+    }
+
+        .admin-tabs .nav-link:hover {
+            color: #ffffff;
+            border-color: transparent;
+        }
+
+        .admin-tabs .nav-link.active {
+            background-color: transparent;
+            color: #dc3545;
+            border-bottom: 3px solid #dc3545;
+        }
+
+.admin-form-box {
+    background-color: #1f1f1f;
+    border: 1px solid #3a3a3a;
+}
 
 ```
